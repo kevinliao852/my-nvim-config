@@ -60,7 +60,7 @@ return {
 					"rafamadriz/friendly-snippets",
 					"kevinliao852/fastapi-snippet",
 				},
-				version = "v2.*",
+				-- version = "v2.*",
 				build = "make install_jsregexp",
 			},
 			{ "nvimtools/none-ls.nvim" },

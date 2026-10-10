@@ -71,13 +71,22 @@ return {
 			},
 			strategies = {
 				chat = {
-					adapter = "openai",
+					adapter = {
+						name = "ollama",
+						model = "qwen3.5:9b",
+					},
 				},
 				inline = {
-					adapter = "openai",
+					adapter = {
+						name = "ollama",
+						model = "qwen3:8b",
+					},
 				},
 				cmd = {
-					adapter = "openai",
+					adapter = {
+						name = "ollama",
+						model = "qwen3:8b",
+					},
 				},
 			},
 			adapters = {
@@ -85,7 +94,7 @@ return {
 					codex = function()
 						return require("codecompanion.adapters").extend("codex", {
 							defaults = {
-								auth_method = "chatgpt", -- "openai-api-key"|"codex-api-key"|"chatgpt"
+								auth_method = "chat-gpt", -- "openai-api-key"|"codex-api-key"|"chatgpt"
 							},
 						})
 					end,

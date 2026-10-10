@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>my-nvim-config — Project Guide</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #101418;
+      --panel: #171d23;
+      --panel-2: #1d252d;
+      --text: #e6edf3;
+      --muted: #a8b3bf;
+      --accent: #8bd5ca;
+      --accent-2: #a6b8ff;
+      --border: #34404b;
+      --code: #c3e88d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, #20313a 0, var(--bg) 42rem);
+      color: var(--text);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin: 0 0 .75rem; }
+    h2 { margin-top: 2.75rem; color: var(--accent); }
+    h3 { color: var(--accent-2); margin-bottom: .35rem; }
+    p, li { color: var(--muted); }
+    a { color: var(--accent); }
+    code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code { color: var(--code); }
+    pre {
+      overflow-x: auto;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #0b0f12;
+      color: #d8dee9;
+    }
+    .lead { max-width: 780px; font-size: 1.15rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--panel) 92%, transparent);
+    }
+    .card p { margin: .35rem 0 0; }
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0; }
+    .step { padding: .65rem .85rem; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
+    .arrow { color: var(--accent); font-weight: 700; }
+    .tree { white-space: pre; font-size: .92rem; }
+    .note { border-left: 3px solid var(--accent); padding: .7rem 1rem; background: var(--panel); }
+    @media (max-width: 620px) { main { padding-top: 2rem; } .tree { font-size: .75rem; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="README.md">my-nvim-config</a></p>
+    <h1>Project and code structure</h1>
+    <p class="lead">A modular Neovim configuration organized as an AI-assisted development environment. It uses Lua for editor behavior and <code>lazy.nvim</code> for plugin installation, loading, and lockfile management.</p>
+  </header>
+
+  <h2>Startup flow</h2>
+  <div class="flow" aria-label="Startup flow">
+    <span class="step"><code>init.lua</code></span><span class="arrow">→</span>
+    <span class="step"><code>cmd.lua</code> + <code>keymaps.lua</code></span><span class="arrow">→</span>
+    <span class="step"><code>lazyvim.lua</code></span><span class="arrow">→</span>
+    <span class="step">feature imports</span><span class="arrow">→</span>
+    <span class="step">plugins and configuration</span>
+  </div>
+  <p><a href="init.lua">init.lua</a> is intentionally small. It loads editor commands/options and keymaps first, then starts the plugin manager. <a href="lua/lazyvim.lua">lua/lazyvim.lua</a> installs <code>lazy.nvim</code> into Neovim's data directory if needed and imports the feature directories.</p>
+  <pre><code>require("cmd")
+require("keymaps")
+require("lazyvim")</code></pre>
+
+  <h2>Top-level structure</h2>
+  <pre class="tree"><code>.
+├── init.lua                 # Neovim entrypoint
+├── lazy-lock.json           # Exact plugin commits used by lazy.nvim
+├── README.md                # Project summary and documentation links
+├── prompts/                 # Reusable AI prompt templates
+├── project-structure.html   # This guide
+└── lua/
+    ├── cmd.lua              # Global editor options, commands, autocmds
+    ├── keymaps.lua          # Keyboard mappings for editor features
+    ├── lazyvim.lua           # lazy.nvim bootstrap and feature imports
+    ├── dap/                 # Debug Adapter Protocol
+    ├── llm/                 # AI assistants and model integrations
+    ├── lsp/                 # Language servers, completion, formatting
+    ├── nav/                 # Navigation and code browsing
+    ├── plugins/              # General-purpose plugins
+    ├── ui/                  # Theme, statusline, diagnostics, rendering
+    └── utils/               # Small shared helpers</code></pre>
+
+  <h2>Feature modules</h2>
+  <div class="grid">
+    <section class="card">
+      <h3><a href="lua/lsp/init.lua">LSP and completion</a></h3>
+      <p>Configures <code>nvim-lspconfig</code>, Mason, <code>nvim-cmp</code>, LuaSnip, Lspsaga, Navic, none-ls, and Java tooling. It enables servers including Lua, TypeScript, Python, Go, Rust, C/C++, Tailwind, and Ruff.</p>
+    </section>
+    <section class="card">
+      <h3><a href="lua/dap/dap.lua">Debugging</a></h3>
+      <p>Sets up <code>nvim-dap</code> and language-specific adapters for Go and Python. <a href="lua/dap/dap-ui.lua">dap-ui.lua</a> adds the debugging interface and virtual text.</p>
+    </section>
+    <section class="card">
+      <h3><a href="lua/llm/code-companion.lua">AI and LLMs</a></h3>
+      <p>The <code>llm</code> group contains Copilot, Avante, CodeCompanion, MCP Hub, and Sidekick. CodeCompanion currently routes chat to Ollama models and retains a Codex ACP adapter definition.</p>
+    </section>
+    <section class="card">
+      <h3><a href="lua/nav/init.lua">Navigation</a></h3>
+      <p>Provides Telescope, Neo-tree, Harpoon, Outline, CtrlSpace, EasyMotion, and cursor-word highlighting for finding files, symbols, buffers, and project locations.</p>
+    </section>
+    <section class="card">
+      <h3><a href="lua/plugins/init.lua">General plugins</a></h3>
+      <p>Loads shared dependencies and editing utilities such as Plenary, Vim Commentary, Vim Surround, folding, multiple cursors, and Easy Align. Other plugin-specific files cover Git, databases, tests, autopairs, and undo history.</p>
+    </section>
+    <section class="card">
+      <h3><a href="lua/ui/init.lua">UI and presentation</a></h3>
+      <p>Defines themes and visual components: Lualine, Fidget, Trouble, Scrollbar, Indent Blankline, Markdown rendering, Zen Mode, web-devicons, and Rainbow.</p>
+    </section>
+  </div>
+
+  <h2>How plugin loading works</h2>
+  <p>Each Lua file under a feature directory returns a plugin specification table. The import declarations in <a href="lua/lazyvim.lua">lua/lazyvim.lua</a> let <code>lazy.nvim</code> discover those specifications automatically.</p>
+  <pre><code>spec = {
+  { import = "lsp" },
+  { import = "dap" },
+  { import = "llm" },
+  { import = "nav" },
+  { import = "plugins" },
+  { import = "ui" },
+}</code></pre>
+  <p>Plugin declarations may include dependencies, lazy-loading conditions, build commands, and a <code>config</code> function. <a href="lazy-lock.json">lazy-lock.json</a> records the exact commit selected for each plugin so installations remain reproducible.</p>
+
+  <h2>Configuration responsibilities</h2>
+  <div class="grid">
+    <section class="card"><h3>Editor behavior</h3><p><a href="lua/cmd.lua">cmd.lua</a> sets numbering, indentation, spell checking, mouse behavior, colors, folding-related hooks, sign placement, and command abbreviations.</p></section>
+    <section class="card"><h3>Interaction</h3><p><a href="lua/keymaps.lua">keymaps.lua</a> connects leader-key shortcuts to Git, Telescope, LSP, debugging, Neo-tree, Harpoon, DAP, and AI commands.</p></section>
+    <section class="card"><h3>Prompt library</h3><p><a href="prompts/plan.md">prompts/</a> contains reusable prompts for planning, implementation, auditing, simplification, and test-driven workflows.</p></section>
+    <section class="card"><h3>External tools</h3><p>Mason manages language-server installation; Ollama provides local models for CodeCompanion/Avante; Git integrations provide signs, blame, staging, and Fugitive commands.</p></section>
+  </div>
+
+  <h2>Typical change workflow</h2>
+  <ol>
+    <li>Put global editor behavior in <code>cmd.lua</code> or <code>keymaps.lua</code>.</li>
+    <li>Put a plugin declaration in the feature directory that matches its responsibility.</li>
+    <li>Keep plugin-specific setup near its declaration, usually in a <code>config</code> function.</li>
+    <li>Run Neovim headlessly or open Neovim to verify startup, then update <code>lazy-lock.json</code> only when plugin versions intentionally change.</li>
+  </ol>
+  <p class="note"><strong>Current design note:</strong> the repository separates “what the editor does” from “which plugins provide it”: core behavior lives in <code>cmd.lua</code>/<code>keymaps.lua</code>, while plugin ownership is grouped by domain under <code>lua/</code>.</p>
+
+  <footer><p>Generated from the current repository layout. File links are relative to the project root.</p></footer>
+</main>
+</body>
+</html>
