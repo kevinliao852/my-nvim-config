@@ -40,14 +40,6 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			{
-				"williamboman/mason-lspconfig.nvim",
-				config = function()
-					require("mason").setup()
-					require("mason-lspconfig").setup()
-				end,
-			},
-			{ "williamboman/mason.nvim" },
 			-- completion
 			{ "hrsh7th/nvim-cmp" },
 			{ "hrsh7th/cmp-buffer" },
