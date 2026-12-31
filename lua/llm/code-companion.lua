@@ -59,6 +59,16 @@ return {
 					},
 				},
 			},
+			skills = {
+				dirs = {
+					"~/.config/codecompanion/skills",
+					".codecompanion/skills",
+					"~/.agents/skills",
+					"~/.claude/skills",
+					".claude/skills",
+					"~/.codex/skills",
+				},
+			},
 			extensions = {
 				-- mcphub = {
 				-- 	callback = "mcphub.extensions.codecompanion",
