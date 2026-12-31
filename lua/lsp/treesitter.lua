@@ -11,14 +11,17 @@ return {
 			install_dir = vim.fn.stdpath("data") .. "/site",
 		})
 
+		-- Neovim ships its own Lua parser and enables highlighting in ftplugin/lua.lua.
+		local languages = { "cpp", "go", "html", "python" }
+		require("nvim-treesitter").install(languages)
+
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = { "go", "html" },
-			callback = function()
-				vim.treesitter.start()
+			pattern = languages,
+			callback = function(event)
+				vim.treesitter.start(event.buf)
 			end,
 		})
 
-		require("nvim-treesitter").install({ "go", "html", "python" })
 		require("treesitter-context").setup({
 			enable = true, -- Enable this plugin (Can be enabled/disabled later via commands)
 			max_lines = 0, -- How many lines the window should span. Values <= 0 mean no limit.
