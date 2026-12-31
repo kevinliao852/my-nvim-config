@@ -1,3 +1,27 @@
+-- window resize, using arrow keys
+vim.cmd("nnoremap <silent> <Up>    :<C-u>resize -2<CR>")
+vim.cmd("nnoremap <silent> <Down>  :<C-u>resize +2<CR>")
+vim.cmd("nnoremap <silent> <Left>  :<C-u>vertical resize -4<CR>")
+vim.cmd("nnoremap <silent> <Right> :<C-u>vertical resize +4<CR>")
+
+-- write & quit
+vim.cmd([[
+cnoreabbrev Wq wq
+cnoreabbrev WQ wq
+]])
+
+-- quit all
+vim.cmd([[
+cnoreabbrev Qa qa
+cnoreabbrev QA qa
+]])
+
+-- write & quit all
+vim.cmd([[
+cnoreabbrev Wqa wqa
+cnoreabbrev WQa wqa
+]])
+
 -- set key bindings
 local keymap = vim.api.nvim_set_keymap
 local opts = { noremap = true, silent = true }

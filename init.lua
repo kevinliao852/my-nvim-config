@@ -1,3 +1,4 @@
-require("cmd")
-require("keymaps")
-require("lazyvim")
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+require("config.lazy")
