@@ -5,6 +5,29 @@ return {
 		"mfussenegger/nvim-dap-python",
 	},
 	config = function()
+		-- C++ (CodeLLDB)
+		local dap = require("dap")
+		dap.adapters.codelldb = {
+			type = "executable",
+			command = "codelldb",
+		}
+		dap.configurations.cpp = {
+			{
+				name = "C++: Launch (CodeLLDB)",
+				type = "codelldb",
+				request = "launch",
+				cwd = "${workspaceFolder}",
+				program = function()
+					local path = vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
+					if vim.fn.executable(path) ~= 1 then
+						vim.notify("Select an executable file", vim.log.levels.WARN)
+						return dap.ABORT
+					end
+					return path
+				end,
+			},
+		}
+
 		-- python dap setup
 		require("dap-python").setup("python3")
 		require("dap").adapters.python = {

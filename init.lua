@@ -1,6 +1,7 @@
-require("cmd")
-require("keymaps")
-require("lazyvim")
+require("config.options")
+require("config.keymaps")
+require("config.autocmds")
+require("config.lazy")
 
--- Load bundled packages after lazy.nvim resets the runtime path.
+-- Load the bundled undo tree after lazy.nvim resets the runtime path.
 vim.cmd("packadd nvim.undotree")

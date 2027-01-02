@@ -1,3 +1,27 @@
+-- window resize, using arrow keys
+vim.cmd("nnoremap <silent> <Up>    :<C-u>resize -2<CR>")
+vim.cmd("nnoremap <silent> <Down>  :<C-u>resize +2<CR>")
+vim.cmd("nnoremap <silent> <Left>  :<C-u>vertical resize -4<CR>")
+vim.cmd("nnoremap <silent> <Right> :<C-u>vertical resize +4<CR>")
+
+-- write & quit
+vim.cmd([[
+cnoreabbrev Wq wq
+cnoreabbrev WQ wq
+]])
+
+-- quit all
+vim.cmd([[
+cnoreabbrev Qa qa
+cnoreabbrev QA qa
+]])
+
+-- write & quit all
+vim.cmd([[
+cnoreabbrev Wqa wqa
+cnoreabbrev WQa wqa
+]])
+
 -- set key bindings
 local keymap = vim.api.nvim_set_keymap
 local opts = { noremap = true, silent = true }
@@ -54,9 +78,14 @@ keymap("n", "<C-t>", "<cmd>Neotree toggle<cr>", opts)
 keymap("n", "<leader><C-t>", "<cmd>Neotree toggle source=buffers float<cr>", opts)
 
 -- Lsp
-keymap("v", "<space>qf", "<ESC><cmd>lua vim.lsp.buf.range_formatting()<CR>", opts)
-vim.keymap.set("n", "zj", vim.diagnostic.goto_prev, opts)
-vim.keymap.set("n", "zk", vim.diagnostic.goto_next, opts)
+vim.keymap.set("x", "<space>qf", vim.lsp.buf.format, opts)
+vim.keymap.set("n", "zj", function()
+	vim.diagnostic.jump({ count = -1, float = true })
+end, opts)
+vim.keymap.set("n", "zk", function()
+	vim.diagnostic.jump({ count = 1, float = true })
+end, opts)
+vim.keymap.set("n", "<leader>xy", vim.lsp.codelens.run, opts)
 vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
 vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts)
