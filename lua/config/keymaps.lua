@@ -49,7 +49,7 @@ keymap("n", "<space>gu", ":Gitsigns undo_stage_hunk<CR>", opts)
 
 -- Undotree
 
-keymap("n", "U", ":UndotreeToggle<CR>", opts)
+keymap("n", "U", "<cmd>Undotree<CR>", opts)
 
 -- Telescope
 
